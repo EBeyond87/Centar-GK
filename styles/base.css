@@ -1,0 +1,471 @@
+@import url("https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+}
+
+body {
+  color: var(--color-text-black); /* Textfärg för hela sidan */
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Klassen container styr sidans maxbredd. */
+.container {
+  margin: 0 auto;
+  max-width: 1280px;
+  padding-left: var(--space-sm);
+  padding-right: var(--space-sm);
+}
+
+/* ---------- BAKGRUNDSFÄRG styling  ---------- */
+/* Gör vad som känns enklast, antingen med klass på html-elmentet eller med hjälp av css direkt på elementet. */
+.bg-green-dark {
+  background-color: var(--color-green-dark);
+}
+.bg-green-mid {
+  background-color: var(--color-green-mid);
+}
+.bg-green-light {
+  background-color: var(--color-green-light);
+}
+.bg-blue-mid {
+  background-color: var(--color-blue-mid);
+}
+.bg-blue-light {
+  background-color: var(--color-blue-light);
+}
+.bg-beige-light {
+  background-color: var(--color-beige-light);
+}
+
+/* ---------- TEXT styling ---------- */
+/* Utgår från mobil och skalar upp, se media queries */
+/* text- för rubriker */
+.text-xxl,
+.text-xl,
+.text-lg,
+.text-md,
+.text-sm,
+.page-heading {
+  font-weight: 600;
+  letter-spacing: normal; /* nollställer letter-spacing som är satt i body */
+  line-height: 1.25;
+}
+.text-xxl {
+  font-size: 2.5rem; /* 40px mobil, 64px desktop */
+}
+.text-xl {
+  font-size: 2rem; /* 32px mobil, 48px desktop */
+  margin-bottom: var(--space-md);
+}
+.text-lg {
+  font-size: 1.75rem; /* 28px mobil, 32px desktop */
+  margin-bottom: var(--space-sm);
+}
+.text-md {
+  font-size: 1.25rem; /* 20px mobil, 24px desktop */
+  margin-bottom: var(--space-xs);
+}
+.text-sm {
+  font-size: 1rem; /* 16px */
+  margin-bottom: var(--space-xs);
+}
+/* Heading undersida med margin */
+.page-heading {
+  font-size: 1.75rem; /* 28px mobil */
+  text-align: center;
+  margin: var(--space-md) 0;
+}
+@media (min-width: 768px) {
+  .page-heading {
+    font-size: 2rem; /* 32px */
+    margin: var(--space-lg) 0;
+  }
+}
+/* body- för brödtext och ingress */
+.body-sm {
+  font-size: 0.875rem; /* 14px */
+}
+.body {
+  font-size: 1rem; /* 16px */
+}
+.body-lg {
+  font-size: 1rem; /* 16px mobil, 20px desktop */
+}
+.overline {
+  font-size: 1rem; /* 16px */
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+/* Större px-storlek från tablet och uppåt */
+@media (min-width: 768px) {
+  .text-xxl {
+    font-size: 4rem; /* 64px */
+  }
+  .text-xl {
+    font-size: 3rem; /* 48px */
+  }
+  .text-lg {
+    font-size: 2rem; /* 32px */
+  }
+  .text-md {
+    font-size: 1.5rem; /* 24px */
+  }
+  .body-lg {
+    font-size: 1.25rem; /* 20px */
+  }
+}
+/* Hjälpklasser */
+.text-center {
+  text-align: center;
+}
+.text-white {
+  color: var(--color-text-white);
+}
+.bold {
+  font-weight: 700;
+}
+/* ----------  BUTTONS ---------- */
+/* Grundstyling som gäller alla knappar (a-taggar och buttons) */
+.button {
+  /* Button reset */
+  appearance: none; /* tar bort systemets knappstil. */
+  -webkit-appearance: none; /* för Safari */
+  -moz-appearance: none; /* för Firefox */
+  border: none;
+  font: inherit; /* Ärver samma font som sidan */
+  /* Sätter fast höjd på knappar och justerar in med flex, så man vet att alla knappat alltid är lika höga. */
+  height: 42px;
+  width: fit-content;
+  max-width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  font-weight: 600;
+  text-align: center;
+  border-radius: 999px;
+  padding: 0 var(--space-md); /* Enbart padding i sidled pga fast höjd och flex*/
+  cursor: pointer;
+  will-change: transform;
+  transition: background-color 0.25s ease, transform 0.15s ease;
+}
+.button:hover {
+  transform: scale(1.03);
+}
+.btn-primary {
+  /* Mörkgrön */
+  background-color: var(--color-green-dark);
+  color: var(--color-beige-light);
+}
+.btn-cta {
+  background-color: var(--color-green-accent);
+  color: var(--color-text-black);
+}
+.btn-primary:hover,
+.btn-cta:hover {
+  background-color: color-mix(in srgb, var(--color-green-accent) 85%, black);
+  color: var(--color-text-black);
+}
+.btn-primary-outline {
+  /* Mörkgrön outline */
+  border: 2px solid var(--color-green-dark);
+  background-color: transparent;
+  color: var(--color-green-dark);
+}
+.btn-primary-outline:hover {
+  background-color: var(--color-green-dark);
+  color: var(--color-beige-light);
+}
+/* Focus ring t.ex. när man tabbar sig fram */
+.button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-green-accent) 70%, white);
+  outline-offset: 3px;
+}
+@media (max-width: 420px) {
+  .button {
+    height: auto;
+    min-height: 42px;
+    padding: 0.5rem var(--space-md);
+    white-space: normal;
+    line-height: 1.2;
+  }
+}
+
+/* ---------- NAVIGATION ---------- */
+.main-nav-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  padding-top: var(--space-sm);
+  padding-bottom: var(--space-sm);
+}
+.logotype {
+  width: 140px;
+  /* Tar bort margin i botten på bild */
+  display: block;
+}
+.menu-wrapper {
+  position: absolute;
+  top: 100%; /* lägger meny precis under nav */
+  left: 0;
+  right: 0;
+  background-color: var(--color-green-mid);
+  border-top: 1px solid transparent;
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm); /* Avstånd mellan meny och knapp */
+  max-height: 0;
+  overflow: hidden;
+  transition: all 700ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.menu-wrapper > * {
+  opacity: 0;
+  transition: all 400ms ease;
+}
+.menu-wrapper ul {
+  padding: var(--space-sm) var(--space-sm) 0 var(--space-sm);
+}
+.menu-wrapper > a {
+  margin: 0 var(--space-sm) var(--space-sm) var(--space-sm);
+}
+.menu-wrapper li {
+  list-style: none;
+  font-size: 1.25rem;
+}
+.menu-wrapper li:not(:last-child) {
+  margin-bottom: var(--space-sm);
+}
+.menu-wrapper a {
+  text-decoration: none;
+  color: var(--color-green-dark);
+  font-weight: 600;
+  transition: background-color 0.5s;
+}
+.menu-wrapper li a:hover,
+.menu-wrapper li a.current {
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--color-green-dark);
+}
+/* Styling hamburgerikon */
+.menu-button-container {
+  height: 100%;
+  width: 32px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+/* Döljer själva checkboxen*/
+#menu-toggle {
+  display: none;
+}
+/* Checkbox (hamburgermenyn) kryssad, menyn visas */
+#menu-toggle:checked ~ .menu-wrapper {
+  max-height: 600px;
+  border-top-color: var(--color-green-dark);
+}
+#menu-toggle:checked ~ .menu-wrapper > * {
+  opacity: 1;
+}
+/* Hamburgerikonens transformation till ett "X" */
+#menu-toggle:checked + .menu-button-container .menu-button::before {
+  margin-top: 0;
+  transform: rotate(45deg);
+}
+#menu-toggle:checked + .menu-button-container .menu-button {
+  background: transparent;
+}
+#menu-toggle:checked + .menu-button-container .menu-button::after {
+  margin-top: 0;
+  transform: rotate(-45deg);
+}
+/* Stylar "strecken" i hamburgermenyn  */
+.menu-button,
+.menu-button::before,
+.menu-button::after {
+  display: block;
+  background-color: var(--color-green-dark);
+  position: absolute;
+  height: 3px;
+  width: 30px;
+  border-radius: 2px;
+  transition: transform 400ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.menu-button::before {
+  content: "";
+  margin-top: -8px;
+}
+.menu-button::after {
+  content: "";
+  margin-top: 8px;
+}
+/* Desktop */
+@media (min-width: 1024px) {
+  .main-nav-wrapper {
+    align-items: flex-start;
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-md);
+  }
+  .logotype {
+    width: 200px;
+    padding-right: var(--space-md);
+  }
+  .menu-button-container {
+    display: none; /* Döljer hamburgarikon */
+  }
+  .menu-wrapper {
+    position: static;
+    background-color: transparent;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 0;
+    gap: var(--space-md); /* Avstånd mellan meny och knapp */
+    box-shadow: none;
+    border-top: none;
+    /* Återställer styling för animering */
+    max-height: none;
+    overflow: visible;
+    transition: none;
+  }
+  .menu-wrapper > * {
+    opacity: 1;
+  }
+  .menu-wrapper ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    column-gap: var(--space-sm);
+    row-gap: var(--space-xs);
+    padding: 0;
+  }
+  .menu-wrapper li {
+    font-size: 1rem;
+  }
+  .menu-wrapper li:not(:last-child),
+  .menu-wrapper > a {
+    margin: 0;
+  }
+  .menu-wrapper .button {
+    min-width: 160px; /* Måste sätta bredd annars vill texten hamna på två rader */
+  }
+}
+@media (min-width: 1200px) {
+  .main-nav-wrapper {
+    align-items: center;
+  }
+  .menu-wrapper {
+    align-items: center;
+  }
+}
+
+/* ----------  FOOTER ---------- */
+/* Container-klassen styr padding i sidled så sätter top och bottom här. */
+.footer-wrapper {
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-md);
+}
+.foot-nav-wrapper {
+  display: grid; /* Grid aktiverad från start */
+  grid-template-columns: 1fr;
+  gap: var(--space-md); /* Mellanrum mellan sektioner */
+  margin-bottom: var(--space-md);
+}
+footer .logo-wordmark {
+  width: 100px;
+}
+footer .overline {
+  margin-bottom: var(--space-xxs);
+}
+.foot-nav-item a,
+.foot-nav-item p,
+.foot-nav-item address {
+  margin-bottom: var(--space-xxs);
+  font-style: normal;
+}
+.foot-nav-item li {
+  list-style: none;
+}
+.foot-nav-item a {
+  display: block;
+  text-decoration: none;
+  color: var(--color-text-white);
+}
+.foot-nav-item a:hover {
+  text-decoration: underline;
+}
+.byline-wrapper {
+  border-top: 0.5px solid var(--color-beige-light);
+}
+.byline-wrapper p {
+  font-size: 0.75rem;
+  padding-top: var(--space-sm);
+}
+/* Tablet */
+@media (min-width: 768px) {
+  .foot-nav-wrapper {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .foot-logo-wrapper {
+    grid-column: span 3;
+  }
+}
+/* Desktop */
+@media (min-width: 1200px) {
+  .foot-nav-wrapper {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .foot-logo-wrapper {
+    grid-column: span 1;
+  }
+}
+
+/* “Till toppen”-knapp */
+.back-to-top {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 999;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--color-green-accent);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  transition: background 0.2s ease, transform 0.1s ease, opacity 0.3s ease;
+  opacity: 0.9;
+}
+.back-to-top:hover,
+.back-to-top:focus {
+  background: color-mix(in srgb, var(--color-green-accent) 80%, black 15%);
+  transform: translateY(-3px);
+  opacity: 1;
+  outline: none;
+}
+.back-to-top:active {
+  transform: translateY(0);
+}
+@media (max-width: 1377px) {
+  .back-to-top {
+    display: none;
+  }
+}
